@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>University of Rwanda, Huye Campus</title>
+<style>
+  :root {
+    --navy: #14325c;
+    --gold: #d9a21b;
+    --forest: #2f6b46;
+    --ink: #1c2430;
+    --paper: #f6f7f9;
+    --line: #d9dee6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.65;
+  }
+  header {
+    background: var(--navy);
+    color: #fff;
+    padding: 44px 20px 34px;
+    border-bottom: 6px solid var(--gold);
+  }
+  header small { display: block; font-family: Arial, sans-serif; font-size: .95rem; opacity: .85; margin-bottom: 6px; }
+  header h1 { margin: 0 0 8px; font-size: 1.9rem; line-height: 1.2; }
+  header p { margin: 0; font-size: 1.05rem; opacity: .9; }
+  nav {
+    background: #fff;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  nav a {
+    color: var(--navy);
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-size: .95rem;
+    padding: 4px 0;
+  }
+  nav a:hover, nav a:focus { text-decoration: underline; }
+  main { max-width: 760px; margin: 0 auto; padding: 8px 20px 40px; }
+  section { padding: 24px 0 8px; }
+  h2 { color: var(--navy); font-size: 1.35rem; margin: 0 0 8px; }
+  .item { background: #fff; border-left: 5px solid var(--gold); padding: 12px 16px; margin: 12px 0; }
+  .item strong { display: block; color: var(--navy); }
+  .green { border-left-color: var(--forest); }
+  .btn {
+    display: inline-block;
+    background: var(--navy);
+    color: #fff;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    padding: 10px 18px;
+    margin-top: 6px;
+  }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin-top: 10px; }
+  .gallery figure { margin: 0; background: #fff; border: 1px solid var(--line); }
+  .gallery img { display: block; width: 100%; height: 160px; object-fit: cover; }
+  .gallery figcaption { font-family: Arial, sans-serif; font-size: .85rem; padding: 6px 10px; }
+  footer {
+    background: var(--ink);
+    color: #fff;
+    padding: 24px 20px;
+    font-family: Arial, sans-serif;
+    font-size: .9rem;
+  }
+  footer a { color: var(--gold); }
+</style>
+</head>
+<body>
+
+<header>
+  <small>University of Rwanda</small>
+  <h1>Huye Campus</h1>
+  <p>Ku musozi wa Ruhande, mu Ntara y'Amajyepfo.</p>
+</header>
+
+<nav>
+  <a href="#ibyacu">Ibyerekeye Huye Campus</a>
+  <a href="#amafoto">Amafoto</a>
+  <a href="#amashami">Amashami</a>
+  <a href="amasomo.html">Amasomo</a>
+  <a href="#amakuru">Amakuru</a>
+  <a href="#twandikire">Twandikire</a>
+</nav>
+
+<main>
+  <section id="ibyacu">
+    <h2>Ibyerekeye Huye Campus</h2>
+    <p>Huye Campus ni rimwe mu mashami ya University of Rwanda, riherereye mu Ntara y'Amajyepfo. Ryubatse aho yahoze Kaminuza Nkuru y'u Rwanda (National University of Rwanda), yatangiye mu 1963, ni yo mpamvu ryitwa umutima w'amashuri makuru mu Rwanda.</p>
+  </section>
+
+  <section id="amafoto">
+    <h2>Amafoto</h2>
+    <div class="gallery">
+      <figure>
+        <img src="amafoto/foto1.jpg" alt="Huye Campus" onerror="this.parentElement.style.display='none'">
+        <figcaption>Huye Campus</figcaption>
+      </figure>
+      <figure>
+        <img src="amafoto/foto2.jpg" alt="Arboretum ya Ruhande" onerror="this.parentElement.style.display='none'">
+        <figcaption>Arboretum ya Ruhande</figcaption>
+      </figure>
+      <figure>
+        <img src="amafoto/foto3.jpg" alt="Isomero" onerror="this.parentElement.style.display='none'">
+        <figcaption>Isomero</figcaption>
+      </figure>
+      <figure>
+        <img src="amafoto/foto4.jpg" alt="Abanyeshuri" onerror="this.parentElement.style.display='none'">
+        <figcaption>Abanyeshuri</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="amashami">
+    <h2>Amashami (Colleges)</h2>
+    <div class="item"><strong>College of Arts and Social Sciences (CASS)</strong>Amasomo y'ubumenyi rusange, itangazamakuru, amateka n'ibindi.</div>
+    <div class="item"><strong>College of Business and Economics (CBE)</strong>Amasomo y'ubucuruzi n'ubukungu.</div>
+    <div class="item"><strong>College of Medicine and Health Sciences (CMHS)</strong>Amasomo y'ubuvuzi n'ubuzima.</div>
+    <a class="btn" href="amasomo.html">Reba amasomo yose</a>
+  </section>
+
+  <section id="ibikorwaremezo">
+    <h2>Ibikorwa remezo</h2>
+    <div class="item green"><strong>Isomero rya Huye Campus (Library)</strong>Rikoreshwa n'abanyeshuri b'amashami yose ya Huye.</div>
+    <div class="item green"><strong>Arboretum ya Ruhande</strong>Ishyamba ry'ubushakashatsi n'ubukerarugendo riri kuri Huye Campus.</div>
+  </section>
+
+  <section id="amakuru">
+    <h2>Amakuru</h2>
+    <div class="item"><strong>Itariki</strong>Andika hano amakuru mashya y'ishami.</div>
+  </section>
+
+  <section id="twandikire">
+    <h2>Twandikire</h2>
+    <p>Telefone: <a href="tel:+250000000000">+250 000 000 000</a></p>
+    <p>Imeri: andika.imeri@ur.ac.rw</p>
+    <p>Aho turi: Huye, Intara y'Amajyepfo, Rwanda</p>
+  </section>
+</main>
+
+<footer>
+  &copy; 2026 University of Rwanda, Huye Campus. Urubuga rwemewe rwa UR: <a href="https://ur.ac.rw">ur.ac.rw</a>
+</footer>
+
+</body>
+</html>
