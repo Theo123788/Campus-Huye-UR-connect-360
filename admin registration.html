@@ -1,0 +1,71 @@
+
+const { onCall, HttpsError } =
+  require("firebase-functions/v2/https");
+
+const { initializeApp } =
+  require("firebase-admin/app");
+
+const { getAuth } =
+  require("firebase-admin/auth");
+
+initializeApp();
+
+exports.registerAdmin = onCall(
+  async (request) => {
+
+    // Only an existing admin can register another admin
+    if (
+      !request.auth ||
+      request.auth.token.admin !== true
+    ) {
+      throw new HttpsError(
+        "permission-denied",
+        "Only authorized administrators can register admins."
+      );
+    }
+
+    const { name, email, password } = request.data || {};
+
+    if (
+      typeof name !== "string" ||
+      typeof email !== "string" ||
+      typeof password !== "string" ||
+      name.trim().length < 2 ||
+      password.length < 12 ||
+      password.length > 128
+    ) {
+      throw new HttpsError(
+        "invalid-argument",
+        "Please provide a valid name, email and password."
+      );
+    }
+
+    try {
+      const user = await getAuth().createUser({
+        displayName: name.trim(),
+        email: email.trim().toLowerCase(),
+        password: password,
+        emailVerified: false
+      });
+
+      // Assign administrator privileges on the server
+      await getAuth().setCustomUserClaims(
+        user.uid,
+        { admin: true }
+      );
+
+      return {
+        success: true,
+        message: "Admin account created successfully."
+      };
+
+    } catch (error) {
+      console.error("Admin registration error:", error);
+
+      throw new HttpsError(
+        "internal",
+        "Unable to create admin account."
+      );
+    }
+  }
+);
